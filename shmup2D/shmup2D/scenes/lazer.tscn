@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3 uid="uid://bqodtly3mh2k0"]
+
+[ext_resource type="Script" uid="uid://fojhe78yqwxu" path="res://Scripts/lazer.gd" id="1_8l6dp"]
+[ext_resource type="Texture2D" uid="uid://dg72j4jdactxi" path="res://sprites/laser-bolts.png" id="1_yd67g"]
+
+[sub_resource type="Animation" id="Animation_m0vmx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_m4cox"]
+resource_name = "new_animation"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cnqy4"]
+_data = {
+&"RESET": SubResource("Animation_m0vmx"),
+&"new_animation": SubResource("Animation_m4cox")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pbtig"]
+radius = 3.0
+
+[node name="lazer" type="Node2D" groups=["lazeres"]]
+script = ExtResource("1_8l6dp")
+
+[node name="sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 4)
+texture = ExtResource("1_yd67g")
+hframes = 2
+vframes = 2
+frame = 1
+
+[node name="anim" type="AnimationPlayer" parent="."]
+root_node = NodePath("../sprite")
+libraries = {
+&"": SubResource("AnimationLibrary_cnqy4")
+}
+autoplay = "new_animation"
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(0.5, 0)
+scale = Vector2(0.25, 0.2)
+
+[node name="area" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area"]
+shape = SubResource("CircleShape2D_pbtig")
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="area_entered" from="area" to="." method="_on_area_area_entered"]
