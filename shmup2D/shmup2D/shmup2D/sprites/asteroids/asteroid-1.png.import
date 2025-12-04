@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byeahnjoc52wj"
-path="res://.godot/imported/asteroid-1.png-b4966acb68440f0e6b7ce1c7995f11f4.ctex"
+path="res://.godot/imported/asteroid-1.png-caa6305b5bb94e1673e1101f25bf39a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://shmup2D/sprites/asteroids/asteroid-1.png"
-dest_files=["res://.godot/imported/asteroid-1.png-b4966acb68440f0e6b7ce1c7995f11f4.ctex"]
+source_file="res://sprites/asteroids/asteroid-1.png"
+dest_files=["res://.godot/imported/asteroid-1.png-caa6305b5bb94e1673e1101f25bf39a7.ctex"]
 
 [params]
 

@@ -1,0 +1,143 @@
+[gd_scene load_steps=8 format=3 uid="uid://c30t8geikkdy4"]
+
+[ext_resource type="Script" uid="uid://buiik2rw4krtq" path="res://scenes/menu.gd" id="1_upctu"]
+[ext_resource type="AudioStream" uid="uid://b8wsrvi0yfcc4" path="res://Musicas/space-120280.mp3" id="3_11y2r"]
+[ext_resource type="Texture2D" uid="uid://dh4lxumoe3uso" path="res://sprites/imagem_menu.png" id="4_jmdev"]
+[ext_resource type="Script" uid="uid://cum5sqf5epuaa" path="res://scenes/musica_bar.gd" id="4_o0tnf"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_upctu"]
+color = Color(1, 1, 1, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_11y2r"]
+color = Color(0, 0, 1, 1)
+thickness = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_o0tnf"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_upctu")
+
+[node name="ImagemMenu" type="Sprite2D" parent="."]
+position = Vector2(80.5, 144.5)
+scale = Vector2(0.157227, 0.188151)
+texture = ExtResource("4_jmdev")
+
+[node name="Musica_Menu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_11y2r")
+volume_db = 2.0
+autoplay = true
+bus = &"Music"
+
+[node name="Botoes_Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.5
+offset_top = 4.0
+offset_right = 38.5
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Começar" type="Button" parent="Botoes_Menu"]
+layout_mode = 2
+text = "Começar"
+
+[node name="Opcoes" type="Button" parent="Botoes_Menu"]
+layout_mode = 2
+text = "Opções"
+
+[node name="Sair" type="Button" parent="Botoes_Menu"]
+layout_mode = 2
+text = "Sair"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.0
+offset_top = 64.0
+offset_right = 33.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "AFKliens"
+
+[node name="Opcoes_menu" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 120.0
+offset_right = 138.0
+offset_bottom = 260.0
+
+[node name="Opções" type="Label" parent="Opcoes_menu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -29.0
+offset_right = 29.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Opções"
+
+[node name="Voltar" type="Button" parent="Opcoes_menu"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 107.0
+offset_right = 100.0
+offset_bottom = 137.0
+text = "Voltar"
+
+[node name="Musica_Bar" type="HSlider" parent="Opcoes_menu"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_upctu")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_11y2r")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_o0tnf")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("4_o0tnf")
+audio_bus_name = "Music"
+
+[node name="Logout" type="Button" parent="Opcoes_menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Desconectar"
+
+[connection signal="pressed" from="Botoes_Menu/Começar" to="." method="_on_começar_pressed"]
+[connection signal="pressed" from="Botoes_Menu/Opcoes" to="." method="_on_opcoes_pressed"]
+[connection signal="pressed" from="Botoes_Menu/Sair" to="." method="_on_sair_pressed"]
+[connection signal="pressed" from="Opcoes_menu/Voltar" to="." method="_on_voltar_pressed"]
+[connection signal="value_changed" from="Opcoes_menu/Musica_Bar" to="Opcoes_menu/Musica_Bar" method="_on_value_changed"]
+[connection signal="pressed" from="Opcoes_menu/Logout" to="." method="_on_logout_pressed"]

@@ -1,0 +1,48 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="AFKliens"
+run/main_scene="uid://y0nh54tylh57"
+config/features=PackedStringArray("4.4", "Forward Plus")
+
+[audio]
+
+buses/default_bus_layout="res://Musicas/default_bus_layout.tres"
+
+[autoload]
+
+Firebase="*res://addons/godot-firebase/firebase/firebase.tscn"
+Score="*res://Scripts/Score.gd"
+BancoFirebase="*res://Scripts/BancoFirebase.gd"
+
+[display]
+
+window/size/viewport_width=160
+window/size/viewport_height=288
+window/size/window_width_override=320
+window/size/window_height_override=576
+window/stretch/mode="viewport"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot-firebase/plugin.cfg")
+
+[layer_names]
+
+2d_physics/layer_1="player"
+2d_physics/layer_2="laser"
+2d_physics/layer_3="meteoro"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
